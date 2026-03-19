@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scholarships Telemetry</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+
+        :root {
+            color-scheme: light;
+            --ink: #0f172a;
+            --muted: #475569;
+            --bg: #eef2f6;
+            --card: #ffffff;
+            --accent: #0ea5a5;
+            --accent-strong: #0f766e;
+            --highlight: #fbbf24;
+            --border: #d8e1ea;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "IBM Plex Sans", "Trebuchet MS", sans-serif;
+            background: radial-gradient(circle at top, #f8fafc 0%, #eef2f6 50%, #e2e8f0 100%);
+            color: var(--ink);
+        }
+
+        header {
+            padding: 40px 16px 24px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+            font-family: "Space Grotesk", "Segoe UI", sans-serif;
+            font-size: 2.3rem;
+        }
+
+        header p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px 16px 56px;
+        }
+
+        .summary {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
+        }
+
+        .stat {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: "Space Grotesk", "Segoe UI", sans-serif;
+        }
+
+        .label {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            margin-bottom: 24px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.92rem;
+        }
+
+        th {
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 0.78rem;
+        }
+
+        .pill.error {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .pill.warn {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .section-title {
+            font-family: "Space Grotesk", "Segoe UI", sans-serif;
+            font-size: 1.2rem;
+            margin: 0 0 12px;
+        }
+
+        .note {
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .tag {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .accent {
+            color: var(--accent-strong);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Telemetry Dashboard</h1>
+    <p>Monitor fetch effectiveness, source health, and catalog coverage.</p>
+    <p class="note"><a href="/logout/">Log out</a></p>
+</header>
+<main>
+    <section class="summary">
+        <div class="card">
+            <div class="stat">{{ total_scholarships }}</div>
+            <div class="label">Total scholarships indexed</div>
+        </div>
+        <div class="card">
+            <div class="stat">{{ recent_scholarships }}</div>
+            <div class="label">Seen in the last 7 days</div>
+        </div>
+        <div class="card">
+            <div class="stat">{{ active_sources }}/{{ total_sources }}</div>
+            <div class="label">Active sources</div>
+        </div>
+        <div class="card">
+            <div class="stat">{{ snapshots_24h }}</div>
+            <div class="label">Fetches in the last 24 hours</div>
+        </div>
+    </section>
+
+    <section class="grid">
+        <div class="card">
+            <h2 class="section-title">Fetch health</h2>
+            <div class="row">
+                <span class="label">Snapshots (all time)</span>
+                <span class="tag">{{ total_snapshots }}</span>
+            </div>
+            <div class="row">
+                <span class="label">Errors (24h)</span>
+                {% if error_snapshots_24h %}
+                    <span class="pill error">{{ error_snapshots_24h }}</span>
+                {% else %}
+                    <span class="pill">0</span>
+                {% endif %}
+            </div>
+            <div class="row">
+                <span class="label">Last successful fetch</span>
+                <span class="accent">{% if last_success %}{{ last_success|date:"Y-m-d H:i" }}{% else %}None yet{% endif %}</span>
+            </div>
+            <p class="note">Track this daily to validate source reliability.</p>
+        </div>
+        <div class="card">
+            <h2 class="section-title">Coverage by country</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Country</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in by_country %}
+                        <tr>
+                            <td>{% if row.country %}{{ row.country }}{% else %}Unknown{% endif %}</td>
+                            <td>{{ row.count }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="2">No data yet</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="card">
+            <h2 class="section-title">Coverage by level</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Level</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in by_level %}
+                        <tr>
+                            <td>{% if row.level %}{{ row.level|title }}{% else %}Unknown{% endif %}</td>
+                            <td>{{ row.count }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="2">No data yet</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="card">
+            <h2 class="section-title">Coverage by field</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in by_field %}
+                        <tr>
+                            <td>{% if row.field_of_study %}{{ row.field_of_study|title }}{% else %}Unknown{% endif %}</td>
+                            <td>{{ row.count }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="2">No data yet</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2 class="section-title">Source status</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Source</th>
+                    <th>Type</th>
+                    <th>Frequency</th>
+                    <th>Status</th>
+                    <th>Last success</th>
+                    <th>Last error</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for source in sources %}
+                    <tr>
+                        <td>{{ source.name }}</td>
+                        <td>{{ source.source_type }}</td>
+                        <td>{{ source.fetch_frequency }}</td>
+                        <td>
+                            {% if source.active %}
+                                <span class="pill">Active</span>
+                            {% else %}
+                                <span class="pill warn">Paused</span>
+                            {% endif %}
+                        </td>
+                        <td>{% if source.last_success_at %}{{ source.last_success_at|date:"Y-m-d H:i" }}{% else %}-{% endif %}</td>
+                        <td>{% if source.last_error %}{{ source.last_error }}{% else %}-{% endif %}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6">No sources configured yet</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

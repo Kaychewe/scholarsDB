@@ -1,0 +1,74 @@
+[
+  {
+    "source_id": "global-stem-001",
+    "title": "Global STEM Excellence Scholarship",
+    "provider": "International Science Trust",
+    "country": "USA",
+    "level": "undergraduate",
+    "field_of_study": "stem",
+    "amount": "$10,000",
+    "deadline": "2025-03-31",
+    "url": "https://example.org/stem-excellence",
+    "description": "Supports high-achieving STEM students with demonstrated leadership."
+  },
+  {
+    "source_id": "canada-business-002",
+    "title": "Maple Leaf Business Leaders Award",
+    "provider": "Northern Schools Foundation",
+    "country": "Canada",
+    "level": "masters",
+    "field_of_study": "business",
+    "amount": "$8,000",
+    "deadline": "2025-02-15",
+    "url": "https://example.org/business-leaders",
+    "description": "For graduate business students pursuing entrepreneurship or finance."
+  },
+  {
+    "source_id": "uk-arts-003",
+    "title": "Creative Futures Scholarship",
+    "provider": "Royal Arts Council",
+    "country": "UK",
+    "level": "undergraduate",
+    "field_of_study": "arts",
+    "amount": "Full tuition",
+    "deadline": "2025-04-20",
+    "url": "https://example.org/creative-futures",
+    "description": "Covers tuition for arts and humanities students with standout portfolios."
+  },
+  {
+    "source_id": "global-health-004",
+    "title": "Global Health Impact Fellowship",
+    "provider": "World Health Alliance",
+    "country": "USA",
+    "level": "phd",
+    "field_of_study": "health",
+    "amount": "$18,000",
+    "deadline": "2025-05-10",
+    "url": "https://example.org/health-impact",
+    "description": "Supports doctoral research in public health and epidemiology."
+  },
+  {
+    "source_id": "eu-stem-005",
+    "title": "European Tech Innovators Grant",
+    "provider": "EU Innovation Hub",
+    "country": "Germany",
+    "level": "masters",
+    "field_of_study": "stem",
+    "amount": "EUR 12,000",
+    "deadline": "2025-01-30",
+    "url": "https://example.org/tech-innovators",
+    "description": "Funding for masters students in engineering, AI, or data science."
+  },
+  {
+    "source_id": "aus-postdoc-006",
+    "title": "Southern Cross Research Fellowship",
+    "provider": "Australian Research Network",
+    "country": "Australia",
+    "level": "postdoc",
+    "field_of_study": "stem",
+    "amount": "$25,000",
+    "deadline": "2025-06-01",
+    "url": "https://example.org/southern-cross",
+    "description": "Postdoctoral funding for advanced research in climate or energy."
+  }
+]

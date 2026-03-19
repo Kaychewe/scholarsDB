@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Opportunity Desk - Scholarships",
+    "source_type": "rss",
+    "location": "https://opportunitydesk.org/category/scholarships/feed/",
+    "parser_name": "rss_v1",
+    "fetch_frequency": "daily",
+    "trust_level": 3,
+    "active": true,
+    "field_map": {}
+  },
+  {
+    "name": "Opportunity Desk - Fellowships",
+    "source_type": "rss",
+    "location": "https://opportunitydesk.org/category/fellowships/feed/",
+    "parser_name": "rss_v1",
+    "fetch_frequency": "daily",
+    "trust_level": 3,
+    "active": true,
+    "field_map": {}
+  },
+  {
+    "name": "Scholars4Dev - Scholarships",
+    "source_type": "rss",
+    "location": "https://www.scholars4dev.com/category/scholarships/feed/",
+    "parser_name": "rss_v1",
+    "fetch_frequency": "weekly",
+    "trust_level": 3,
+    "active": true,
+    "field_map": {}
+  },
+  {
+    "name": "Scholars4Dev - Fellowships",
+    "source_type": "rss",
+    "location": "https://www.scholars4dev.com/category/fellowships/feed/",
+    "parser_name": "rss_v1",
+    "fetch_frequency": "weekly",
+    "trust_level": 3,
+    "active": true,
+    "field_map": {}
+  },
+  {
+    "name": "Scholarships Office - RSS",
+    "source_type": "rss",
+    "location": "https://scholarshipsoffice.com/feed/",
+    "parser_name": "rss_v1",
+    "fetch_frequency": "daily",
+    "trust_level": 2,
+    "active": true,
+    "field_map": {}
+  },
+  {
+    "name": "Local sample data",
+    "source_type": "local_file",
+    "location": "scholarships/data/scholarships.json",
+    "parser_name": "json_list_v1",
+    "fetch_frequency": "adhoc",
+    "trust_level": 1,
+    "active": false,
+    "field_map": {}
+  }
+]

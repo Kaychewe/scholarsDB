@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>scholarsDB - Scholarship Discovery</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;600&display=swap");
+
+        :root {
+            color-scheme: light;
+            --ink: #0b1220;
+            --muted: #425466;
+            --bg: #f6f4ef;
+            --card: #ffffff;
+            --accent: #1c5d99;
+            --accent-strong: #0b3a6f;
+            --highlight: #f6c453;
+            --border: #e3dfd7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(circle at top left, #fff6dd 0%, #f6f4ef 45%, #e8eef5 100%);
+            color: var(--ink);
+            font-family: "Manrope", "Trebuchet MS", sans-serif;
+        }
+
+        header {
+            padding: 32px 16px 0;
+        }
+
+        .nav {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .logo {
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .nav a {
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .hero {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 48px 16px 64px;
+            display: grid;
+            gap: 32px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-family: "Playfair Display", "Georgia", serif;
+            font-size: clamp(2.3rem, 3vw, 3.3rem);
+            margin: 0 0 12px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .cta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+        .cta a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 18px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .cta .primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 12px 25px rgba(28, 93, 153, 0.25);
+        }
+
+        .cta .secondary {
+            border: 1px solid var(--border);
+            color: var(--accent-strong);
+            background: #fff;
+        }
+
+        .panel {
+            background: var(--card);
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            padding: 24px;
+            box-shadow: 0 16px 40px rgba(11, 18, 32, 0.08);
+        }
+
+        .panel h3 {
+            margin: 0 0 8px;
+            font-size: 1.1rem;
+        }
+
+        .panel p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .stats {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            margin-top: 24px;
+        }
+
+        .stat {
+            background: #fdfcf9;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .stat strong {
+            font-size: 1.4rem;
+            display: block;
+        }
+
+        .features {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px 72px;
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        .feature {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
+        }
+
+        .feature span {
+            display: inline-block;
+            background: var(--highlight);
+            color: #1f2937;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 24px 16px 48px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding-top: 20px;
+            }
+            .cta {
+                flex-direction: column;
+            }
+            .cta a {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="nav">
+        <div class="logo">scholarsDB</div>
+        <div>
+            <a href="/login/">Sign in</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div>
+            <h1>Scholarships that match your research, not just your keywords.</h1>
+            <p>
+                scholarsDB continuously pulls funding opportunities from universities, foundations, and
+                professional societies, then ranks them against student profiles.
+            </p>
+            <div class="cta">
+                <a class="primary" href="/search/">Explore scholarships</a>
+            </div>
+        </div>
+        <div class="panel">
+            <h3>Dynamic fetching engine</h3>
+            <p>Sources update daily. Snapshots are stored for audit and reliability scoring.</p>
+            <div class="stats">
+                <div class="stat">
+                    <strong>Live</strong>
+                    <span>RSS + API sources</span>
+                </div>
+                <div class="stat">
+                    <strong>Ranked</strong>
+                    <span>Profile-based relevance</span>
+                </div>
+                <div class="stat">
+                    <strong>Tracked</strong>
+                    <span>Status + deadlines</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature">
+            <span>Profile-first</span>
+            <h3>Designed for graduate students</h3>
+            <p>Surface opportunities based on field, degree, and eligibility constraints.</p>
+        </div>
+        <div class="feature">
+            <span>Always on</span>
+            <h3>Continuous discovery</h3>
+            <p>New scholarships enter the catalog as soon as sources update.</p>
+        </div>
+        <div class="feature">
+            <span>Actionable</span>
+            <h3>Track applications</h3>
+            <p>Keep deadlines, documents, and statuses in one place.</p>
+        </div>
+        <div class="feature">
+            <span>Transparent</span>
+            <h3>Telemetry built in</h3>
+            <p>Know which sources are healthy and which need attention.</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    Built to make scholarship discovery feel modern and reliable.
+</footer>
+</body>
+</html>

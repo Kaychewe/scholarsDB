@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scholarships DB</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap");
+        :root {
+            color-scheme: light;
+            --ink: #1f2933;
+            --muted: #5b6b7a;
+            --accent: #0f766e;
+            --accent-soft: #e6f7f4;
+            --card: #ffffff;
+            --bg: #f3f5f7;
+            --border: #e2e8f0;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: "Source Sans 3", "Gill Sans", "Trebuchet MS", sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+        }
+        header {
+            padding: 48px 16px 32px;
+            text-align: center;
+            background: linear-gradient(135deg, #f9fafb 0%, #e6f7f4 100%);
+        }
+        header h1 {
+            margin: 0 0 8px;
+            font-size: 2.4rem;
+            font-family: "Fraunces", "Georgia", serif;
+        }
+        header p {
+            margin: 0;
+            color: var(--muted);
+        }
+        main {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 32px 16px 64px;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 25px rgba(31, 41, 51, 0.06);
+        }
+        form {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            align-items: end;
+        }
+        label {
+            font-size: 0.85rem;
+            color: var(--muted);
+            display: block;
+            margin-bottom: 6px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+        }
+        button {
+            padding: 12px 16px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        button:hover {
+            filter: brightness(1.05);
+        }
+        .status {
+            margin-top: 16px;
+            padding: 12px 16px;
+            background: var(--accent-soft);
+            border-radius: 12px;
+            color: var(--accent);
+            font-size: 0.95rem;
+        }
+        .grid {
+            display: grid;
+            gap: 16px;
+            margin-top: 24px;
+        }
+        .scholarship {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            background: #fff;
+        }
+        .scholarship h3 {
+            margin: 0 0 6px;
+            font-size: 1.1rem;
+        }
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+        .tag {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 4px 8px;
+            border-radius: 999px;
+        }
+        .empty {
+            text-align: center;
+            color: var(--muted);
+            padding: 32px 0 0;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Scholarships DB</h1>
+    <p>Filter by country, level, and field, then auto-fetch matching scholarships.</p>
+</header>
+<main>
+    <section class="card">
+        <form method="post">
+            {% csrf_token %}
+            <div>
+                <label for="id_country">Country</label>
+                {{ form.country }}
+            </div>
+            <div>
+                <label for="id_level">Level</label>
+                {{ form.level }}
+            </div>
+            <div>
+                <label for="id_field_of_study">Field of study</label>
+                {{ form.field_of_study }}
+            </div>
+            <div>
+                <button type="submit">Fetch scholarships</button>
+            </div>
+        </form>
+        {% if form_submitted %}
+            <div class="status">
+                {% if fetched_count %}
+                    Fetched {{ fetched_count }} scholarships from the source.
+                {% else %}
+                    No matching scholarships were found for those filters.
+                {% endif %}
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="grid">
+        {% for scholarship in scholarships %}
+            <article class="scholarship">
+                <h3>{{ scholarship.title }}</h3>
+                <div class="meta">
+                    <span class="tag">{{ scholarship.provider }}</span>
+                    <span class="tag">{{ scholarship.country }}</span>
+                    <span class="tag">{{ scholarship.get_level_display }}</span>
+                    <span class="tag">{{ scholarship.get_field_of_study_display }}</span>
+                    {% if scholarship.deadline %}
+                        <span class="tag">Deadline: {{ scholarship.deadline }}</span>
+                    {% endif %}
+                    {% if scholarship.amount %}
+                        <span class="tag">{{ scholarship.amount }}</span>
+                    {% endif %}
+                </div>
+                {% if scholarship.description %}
+                    <p>{{ scholarship.description }}</p>
+                {% endif %}
+                {% if scholarship.url %}
+                    <p><a href="{{ scholarship.url }}" target="_blank" rel="noopener">View details</a></p>
+                {% endif %}
+            </article>
+        {% empty %}
+            <p class="empty">No scholarships loaded yet. Use the filters above to fetch matches.</p>
+        {% endfor %}
+    </section>
+</main>
+</body>
+</html>
